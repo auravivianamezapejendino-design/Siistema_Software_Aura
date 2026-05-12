@@ -1,27 +1,19 @@
+9
+class Cliente:
+    def __init__(self, nombre, identificacion, email):
+        self.nombre = self._validar_nombre(nombre)
+        self.identificacion = self._validar_id(identificacion)
+        self.email = email
 
-from abc import ABC, abstractmethod
+    def _validar_nombre(self, nombre):
+        if not nombre or len(nombre) < 3:
+            raise ValueError("El nombre es inválido: debe tener al menos 3 caracteres.")
+        return nombre
 
-class Servicio(ABC):
-    def __init__(self, nombre, tarifa_base):
-        self.nombre = nombre
-        self.tarifa_base = tarifa_base
-
-    @abstractmethod
-    def calcular_costo(self):
-        """Cada servicio debe implementar su propia lógica de costos."""
-        pass
+    def _validar_id(self, identificacion):
+        if not str(identificacion).isdigit():
+            raise ValueError("La identificación debe ser numérica.")
+        return identificacion
 
     def __str__(self):
-        return f"Servicio: {self.nombre} | Tarifa: ${self.tarifa_base}"
-
-class ReservaSala(Servicio):
-    def calcular_costo(self):
-        return self.tarifa_base * 1.10  # Ejemplo: 10% de impuesto
-
-class AlquilerEquipo(Servicio):
-    def calcular_costo(self):
-        return self.tarifa_base * 1.05  # Ejemplo: 5% de impuesto
-
-class AsesoriaEspecializada(Servicio):
-    def calcular_costo(self):
-        return self.tarifa_base * 1.20  # Ejemplo: 20% de impuesto
+        return f"Cliente: {self.nombre} (ID: {self.identificacion})"
